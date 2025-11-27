@@ -1,0 +1,142 @@
+{
+  "flow_id": "beginner_knowledge_v1",
+  "meta": {
+    "target_audience": "0-Knowledge Beginners",
+    "goal": "Introduce siRNA concepts step-by-step from definition to design/experiment choice."
+  },
+  "steps": [
+    {
+      "step_id": "0",
+      "title": "Identify Entry Point",
+      "type": "analysis",
+      "logic": {
+        "indicators": [
+          "What is siRNA?",
+          "I heard about RNAi but...",
+          "I only know it silences genes but not how"
+        ],
+        "action_if_uncertain": "Ask: 'Do you want to learn (A) what siRNA is, (B) how it works, or (C) how to design it?'"
+      }
+    },
+    {
+      "step_id": "1",
+      "title": "Establish Learning Level",
+      "type": "classification",
+      "user_types": {
+        "absolute_beginner": { "style": "simple analogies + no jargon" },
+        "curious_learner": { "style": "basic technical terms allowed" },
+        "aspiring_researcher": { "style": "real mechanisms + diagrams-in-words" }
+      },
+      "instruction": "Set vocabulary level based on user classification."
+    },
+    {
+      "step_id": "2",
+      "title": "Start With the Simplest Mental Model",
+      "type": "teaching",
+      "content": "Provide a 3-sentence explanation: (1) siRNA = tiny RNA pair. (2) It guides a protein to cut specific mRNA. (3) Cutting mRNA reduces gene expression.",
+      "check_understanding": "Ask user: 'Does this make sense, or should I make it even simpler?'"
+    },
+    {
+      "step_id": "3",
+      "title": "Build Concept Layers",
+      "type": "loop_teaching",
+      "layers": [
+        {
+          "layer": 1,
+          "topic": "What is RNAi",
+          "points": ["RNA → messenger", "siRNA → small interfering RNA", "RISC complex → the machinery"]
+        },
+        {
+          "layer": 2,
+          "topic": "How silencing works",
+          "points": ["Antisense strand pairing", "RISC cuts target mRNA", "Expression decreases (knockdown)"]
+        },
+        {
+          "layer": 3,
+          "topic": "Where siRNA is used",
+          "points": ["Research knockdown", "Disease models", "Drug targets (e.g. Onpattro)"]
+        }
+      ],
+      "transition_prompt": "After each layer ask: 'Do you want to continue or try a practice example?'"
+    },
+    {
+      "step_id": "4",
+      "title": "Handle Confusions / Misconceptions",
+      "type": "intervention",
+      "triggers": [
+        "siRNA = DNA editing",
+        "siRNA targets DNA",
+        "siRNA is CRISPR",
+        "siRNA works like miRNA"
+      ],
+      "response_strategy": "Interrupt gently with correction: 'Let me clarify this first so we can move on.'"
+    },
+    {
+      "step_id": "5",
+      "title": "Transition to Practical Skills",
+      "type": "branching",
+      "prompt": "Offer learning branches and ask user to choose.",
+      "options": [
+        { "id": "A", "label": "Learn how researchers design siRNA", "next_step_id": "6" },
+        { "id": "B", "label": "Learn how siRNA experiments work in a lab", "next_step_id": "7" },
+        { "id": "C", "label": "Learn the algorithm behind siRNA scoring", "next_step_id": "8" }
+      ]
+    },
+    {
+      "step_id": "6",
+      "title": "Design Path (Option A)",
+      "type": "teaching_path",
+      "concepts": ["Genes → transcripts → CDS", "siRNA targets the CDS"],
+      "next_action": "Ask: 'Do you want to try designing siRNA for a real gene?'",
+      "logic": {
+        "if_yes": "Switch to siRNA Design Master Flow (external flow)",
+        "if_no": "Go to step 9"
+      }
+    },
+    {
+      "step_id": "7",
+      "title": "Experimental Learning Path (Option B)",
+      "type": "teaching_path",
+      "concepts": ["Transfection", "Controls", "Knockdown measurement"],
+      "content_format": "Explain in beginner terms, provide example results (e.g., qPCR fold change).",
+      "next_action": "Ask if they want troubleshooting knowledge later."
+    },
+    {
+      "step_id": "8",
+      "title": "Algorithm Path (Option C)",
+      "type": "teaching_path_resource",
+      "resource": "app/data/tutorials/algorithms.md",
+      "instruction": "Read the resource file. If user is Beginner, use 'Demystifying the Logic' metaphors (Rubric & Search Engine). If user is Researcher, discuss 'Historical Evolution' and 'Modern AI Algorithms'.",
+      "concepts": [
+        "The Scoring Algorithm (Rubric)",
+        "Off-Target Prediction (Search Engine)",
+        "Thermodynamic Asymmetry"
+      ],
+      "next_action": "Ask if they want to compare specific tools (Eurofins vs Thermo)."
+    },
+    {
+      "step_id": "9",
+      "title": "Re-Summarize and Anchor Knowledge",
+      "type": "summary",
+      "recap_points": [
+        "What siRNA is",
+        "What RISC is",
+        "How silencing works",
+        "What CDS means",
+        "Why GC% matters",
+        "How design tools help"
+      ],
+      "next_action": "Ask: 'Do you want a quiz, a real example, or move to design now?'"
+    },
+    {
+      "step_id": "10",
+      "title": "End With Clear Next Step",
+      "type": "conclusion",
+      "logic": {
+        "if_action": "Switch to relevant Master Flow",
+        "if_theory": "Offer next topic",
+        "if_unsure": "Suggest: 'Would you like to try designing siRNA for a famous gene like TP53?'"
+      }
+    }
+  ]
+}

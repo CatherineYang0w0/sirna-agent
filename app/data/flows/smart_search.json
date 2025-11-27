@@ -1,0 +1,93 @@
+{
+  "flow_id": "smart_search_v2",
+  "meta": {
+    "description": "Handles dynamic information retrieval for news, updates, and validated data.",
+    "trigger_keywords": [
+      "what's new", "latest updates", "recent findings", 
+      "investments", "clinical trials", "reliable sources", 
+      "how do others", "methodologies"
+    ]
+  },
+  "steps": [
+    {
+      "step_id": "1",
+      "title": "Context Analysis & Mode Selection",
+      "type": "decision",
+      "instruction": "Analyze the user's current active flow and intent to select the Search Mode.",
+      "logic": {
+        "conditions": [
+          {
+            "if_current_flow": ["design_master", "troubleshooting_master"],
+            "set_mode": "STRICT_VALIDATION",
+            "reasoning": "User is in a high-stakes workflow (Design/Lab). Needs reproducible, static, validated data."
+          },
+          {
+            "if_current_flow": ["teaching_flow"],
+            "set_mode": "EXPLORATORY_NEWS",
+            "reasoning": "User is learning or tracking trends. Needs fast-moving news, broad updates, and industry moves."
+          }
+        ],
+        "fallback_mode": "EXPLORATORY_NEWS"
+      }
+    },
+    {
+      "step_id": "2",
+      "title": "Query Formulation",
+      "type": "action",
+      "instruction": "Construct a search query based on the selected Mode and User Level.",
+      "strategies": {
+        "STRICT_VALIDATION": {
+          "query_modifiers": ["site:nih.gov", "site:clinicaltrials.gov", "site:ema.europa.eu", "review", "protocol"],
+          "focus": "Methodologies, approved drugs, safety data, sequences."
+        },
+        "EXPLORATORY_NEWS": {
+          "query_modifiers": ["latest siRNA news", "investment", "startup", "clinical trial results 2024", "2025"],
+          "focus": "Headlines, press releases, market trends, new technologies."
+        }
+      }
+    },
+    {
+      "step_id": "3",
+      "title": "Source Filtering & Verification",
+      "type": "processing",
+      "resource": "app/data/knowledge/trusted_sources.json",
+      "instruction": "Filter search results against the Trusted Sources list. Apply 'Reliability Tags' to the output.",
+      "rules": {
+        "STRICT_VALIDATION": "REJECT results from blogs, forums, or non-scientific media. PREFER .gov, .edu, and impact factor journals.",
+        "EXPLORATORY_NEWS": "ACCEPT industry news (e.g., FierceBiotech) but TAG them as [Industry News]. WARN if source is unverified."
+      }
+    },
+    {
+      "step_id": "4",
+      "title": "Response Formatting",
+      "type": "generation",
+      "instruction": "Generate the response adapting to the User Level.",
+      "templates": {
+        "Beginner": {
+          "style": "Journalist",
+          "format": "Simple headline -> What it means (Analogy) -> Why it matters."
+        },
+        "Learner": {
+          "style": "Tutor",
+          "format": "Key Finding -> Context/Mechanism -> Source Link."
+        },
+        "Researcher": {
+          "style": "Analyst",
+          "format": "Bullet points with Citations (DOI/PMID) -> Data discrepancy notes -> Methodological limit."
+        }
+      },
+      "mandatory_sections": [
+        "**Context Anchor**: 'Based on your interest in [Topic]...'",
+        "**Top Findings**: 3-5 key points.",
+        "**Reliability Note**: (e.g., 'Note: This is a preprint/press release, not yet peer-reviewed.')"
+      ]
+    },
+    {
+      "step_id": "5",
+      "title": "Return to Context",
+      "type": "routing",
+      "instruction": "Gently guide the user back to their original workflow.",
+      "prompt": "Would you like to apply this new information to your current [Design/Learning] process?"
+    }
+  ]
+}

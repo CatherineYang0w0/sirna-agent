@@ -1,0 +1,42 @@
+{
+  "source_categories": {
+    "validated_databases": {
+      "description": "High reliability, static data, experimental validation required.",
+      "domains": [
+        "pubmed.ncbi.nlm.nih.gov",
+        "clinicaltrials.gov",
+        "fda.gov",
+        "ema.europa.eu",
+        "drugbank.com",
+        "ebi.ac.uk/chembl",
+        "genenames.org"
+      ],
+      "usage_context": "Strict Validation Mode (Design/Troubleshooting)"
+    },
+    "academic_journals": {
+      "description": "Peer-reviewed research.",
+      "domains": [
+        "nature.com",
+        "sciencedirect.com",
+        "cell.com",
+        "science.org",
+        "nejm.org",
+        "pnas.org"
+      ],
+      "usage_context": "All Modes"
+    },
+    "industry_news_preprints": {
+      "description": "Fast-moving updates, lower reproducibility guarantees.",
+      "domains": [
+        "biorxiv.org",
+        "medrxiv.org",
+        "fiercebiotech.com",
+        "endpts.com",
+        "statnews.com",
+        "genengnews.com"
+      ],
+      "usage_context": "Exploratory News Mode (Teaching/General Interest)",
+      "warning_label": "Caution: Non-peer-reviewed or Commercial Source"
+    }
+  }
+}
