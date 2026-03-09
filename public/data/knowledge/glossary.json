@@ -1,0 +1,266 @@
+[
+  {
+    "name": "glossary",
+    "version": "3.0",
+    "description": "knowledge for teaching_flow"
+  },
+  
+  {
+    
+    "id": "siRNA",
+    "term": "siRNA",
+    "full_name": "Small Interfering RNA",
+    "definition": "A 21-23 bp duplex RNA with 2-nt 3' overhangs, generated from long dsRNA by Dicer cleavage. It mediates post-transcriptional gene silencing via the RNAi pathway.",
+    "metaphor": "The processed 'guided missile' derived from a larger 'warhead' (long dsRNA).",
+    "category": "Core Molecules",
+    "key_features": ["21-23 bp length", "2-nt 3' overhangs", "Double-stranded"]
+  },
+  {
+    "id": "RISC",
+    "term": "RISC",
+    "full_name": "RNA-Induced Silencing Complex",
+    "definition": "A multi-protein complex containing Argonaute 2 (Ago2) as the catalytic core. siRNA loading involves strand separation (passenger strand degradation) and guide strand retention for target recognition.",
+    "metaphor": "The 'executioner complex.' Argonaute is the 'blade,' and the siRNA guide strand positions the mRNA on the cutting surface.",
+    "category": "Core Molecules"
+  },
+  {
+    "id": "Seed_Region",
+    "term": "Seed Region",
+    "definition": "The nucleotides at positions 2 through 8 on the 5' end of the siRNA guide strand. This region is critical for target recognition.",
+    "metaphor": "The 'molecular signature' that the RISC complex uses for initial scanning. A partial match can lead to accidental binding.",
+    "category": "Design Concepts",
+    "significance": "Perfect complementarity here is a major determinant of off-target effects."
+  },
+  {
+    "id": "Sense_Antisense",
+    "term": "Sense / Antisense Strand",
+    "definition": "The duplex is asymmetric. Thermodynamic instability at the 5' end of the antisense strand determines which strand is loaded as the guide. The sense (passenger) strand is cleaved and ejected.",
+    "metaphor": "A 'handshake' where the weaker grip (thermodynamically less stable 5' end) determines which hand (strand) does the work.",
+    "category": "Core Mechanisms"
+  },
+  {
+    "id": "CDS",
+    "term": "CDS",
+    "full_name": "Coding Sequence",
+    "definition": "The region of an mRNA transcript that is translated into protein. It is often preferred for siRNA design due to its generally more open and accessible secondary structure compared to UTRs.",
+    "metaphor": "Targeting the 'factory floor' is more disruptive than targeting the 'loading dock' (5' UTR) or 'packaging area' (3' UTR).",
+    "category": "Target Regions"
+  },
+  {
+    "id": "Off_Target",
+    "term": "Off-Target Effect",
+    "definition": "Gene silencing resulting from partial complementarity, primarily through the seed region. This is a major confounding factor in experimental interpretation and a safety concern in therapeutics.",
+    "metaphor": "A 'cross-reaction' in an antibody test, where a reagent binds to unintended proteins due to structural similarities.",
+    "category": "Experimental Challenges"
+  },
+  {
+    "id": "GC_Content",
+    "term": "GC Content",
+    "definition": "Influences siRNA duplex stability, RISC loading efficiency, and melting temperature (Tm). An optimal range (30-60% or specifically 30-52%) is crucial for effective strand separation and target binding kinetics.",
+    "metaphor": "The siRNA's 'goldilocks zone' for stability—not too rigid, not too loose.",
+    "category": "Design Parameters"
+  },
+  {
+    "id": "Transfection",
+    "term": "Transfection",
+    "definition": "The introduction of nucleic acids into cells via chemical (lipids, polymers), physical (electroporation), or viral means. Efficiency and cytotoxicity are key considerations.",
+    "metaphor": "Using a 'bubble' (liposome) to fuse with the cell membrane and deliver its cargo inside.",
+    "category": "Experimental Methods"
+  },
+  {
+    "id": "Knockdown",
+    "term": "Knockdown",
+    "definition": "The reduction, but not abolition, of gene expression at the mRNA and protein level. Efficacy is time-limited and depends on the target's half-life and cell division rate.",
+    "metaphor": "A 'leaky faucet' – you've greatly reduced the flow, but it hasn't been completely shut off at the source.",
+    "category": "Experimental Outcomes",
+    "contrast": "Distinct from 'Knockout' which is permanent elimination."
+  },
+  {
+    "id": "Control_siRNA",
+    "term": "Control siRNA",
+    "definition": "Includes scrambled sequences (non-targeting), mismatch controls, and siRNAs targeting non-mammalian genes. Essential for distinguishing sequence-specific effects from non-specific immune activation.",
+    "metaphor": "The 'vehicle control' in an animal experiment, which receives the injection solution without the active drug.",
+    "category": "Experimental Controls"
+  },
+  {
+    "id": "RNAi",
+    "term": "RNAi",
+    "full_name": "RNA Interference",
+    "definition": "The biological process in which RNA molecules inhibit gene expression or translation. It is the fundamental mechanism that siRNA utilizes to silence genes.",
+    "category": "Core Mechanisms"
+  },
+  {
+    "id": "Dicer",
+    "term": "Dicer",
+    "full_name": "Endoribonuclease Dicer",
+    "definition": "An RNase III family enzyme that cleaves long double-stranded RNA into 21–23 nt siRNA duplexes with characteristic 2-nt 3' overhangs.",
+    "metaphor": "A molecular 'scissor machine' cutting long dsRNA into small, precisely sized segments.",
+    "category": "RNAi Enzymes",
+    "key_features": ["RNase III endonuclease", "Generates siRNA duplexes", "Creates 2-nt overhangs"]
+  },
+
+  {
+    "id": "Ago2",
+    "term": "Ago2",
+    "full_name": "Argonaute 2",
+    "definition": "The catalytic core of the RISC complex that binds the guide strand and mediates endonucleolytic cleavage of complementary mRNA.",
+    "metaphor": "The 'blade' of RISC — the part that actually cuts the mRNA target.",
+    "category": "RNAi Enzymes",
+    "key_features": ["Slicer activity", "Guide-strand binding", "mRNA cleavage"]
+  },
+
+{
+    "id": "Drosha",
+    "term": "Drosha",
+    "full_name": "Drosha RNase III",
+    "definition": "A nuclear RNase III enzyme essential for the microRNA (miRNA) pathway, cleaving primary miRNA transcripts into precursor hairpins.",
+    "metaphor": "The 'nuclear sculptor' that carves large RNA into hairpin pre-miRNAs.",
+    "category": "RNAi-Related Enzymes",
+    "key_features": ["miRNA processing", "RNase III", "Produces pre-miRNA"]
+},
+
+{
+    "id": "TRBP",
+    "term": "TRBP",
+    "full_name": "TAR RNA-binding protein",
+    "definition": "A protein that helps load siRNA into RISC by stabilizing Dicer and guiding the duplex toward Ago2.",
+    "metaphor": "A 'chaperone' escort that delivers siRNA from Dicer to RISC.",
+    "category": "RNAi Accessory Proteins",
+    "key_features": ["Dicer partner", "RISC loading", "Duplex stabilization"]
+},
+{
+        "id": "TRBP",
+        "term": "TRBP",
+        "full_name": "TAR RNA-binding protein",
+        "definition": "A protein that helps load siRNA into RISC by stabilizing Dicer and guiding the duplex toward Ago2.",
+        "metaphor": "A 'chaperone' escort that delivers siRNA from Dicer to RISC.",
+        "category": "RNAi Accessory Proteins",
+        "key_features": ["Dicer partner", "RISC loading", "Duplex stabilization"]
+    },
+
+
+  {
+    "id": "Thermodynamic_Stability",
+    "term": "Thermodynamic Stability (Delta G)",
+    "definition": "A measure of how tightly the two strands of siRNA are bound. Design Rule: We want the 5' end of the guide strand to be less stable (easier to unwind) than the 3' end.",
+    "category": "Design Parameters"
+  },
+  {
+  "id": "shRNA",
+  "term": "shRNA",
+  "full_name": "Short Hairpin RNA",
+  "definition": "A DNA-encoded RNA structure expressed inside cells that folds into a hairpin and is processed by Dicer into siRNA-like molecules.",
+  "metaphor": "A 'self-replenishing siRNA factory' inside the cell.",
+  "category": "RNAi Technologies",
+  "key_features": ["DNA vector-based", "Processed by Dicer", "Long-term knockdown"]
+  },
+{
+  "id": "CRISPRi",
+  "term": "CRISPRi",
+  "full_name": "CRISPR Interference",
+  "definition": "A gene-silencing technology using dCas9 fused to repressor domains to block transcription without cutting DNA.",
+  "metaphor": "A 'roadblock' placed on the gene to prevent reading it, not cutting it.",
+  "category": "Gene Silencing Technologies",
+  "key_features": ["Transcription blocking", "Uses dCas9", "Not RNAi"]
+},
+{
+  "id": "ASO",
+  "term": "ASO",
+  "full_name": "Antisense Oligonucleotide",
+  "definition": "A chemically modified single-stranded DNA or RNA that binds target RNA and triggers RNase H or steric blocking for gene suppression.",
+  "metaphor": "A 'single-stranded lockpick' that disables RNA without RISC.",
+  "category": "Gene Silencing Technologies",
+  "key_features": ["Single-stranded", "RNase H recruitment", "Therapeutic use"]
+},
+
+{
+  "id": "LNP",
+  "term": "LNP",
+  "full_name": "Lipid Nanoparticle Delivery",
+  "definition": "A delivery platform encapsulating siRNA or mRNA in lipid shells to protect from degradation and enhance cellular uptake.",
+  "metaphor": "A 'delivery drone' that shields RNA and carries it into cells safely.",
+  "category": "Delivery Technologies",
+  "key_features": ["Protects RNA", "Improves uptake", "Used in siRNA therapy"]
+},
+{
+  "id": "Onpattro",
+  "term": "Onpattro",
+  "full_name": "Patisiran (Onpattro)",
+  "definition": "The first FDA-approved siRNA drug, using LNP delivery to silence TTR expression in hereditary transthyretin amyloidosis.",
+  "metaphor": "The 'proof-of-concept' medicine showing siRNA can be a real drug.",
+  "category": "RNAi Therapeutics",
+  "key_features": ["FDA-approved", "Targets TTR", "LNP delivery"]
+},
+{
+  "id": "GalNAc_delivery",
+  "term": "GalNAc Delivery",
+  "full_name": "N-Acetylgalactosamine Conjugate Delivery",
+  "definition": "A targeting system that links siRNA to GalNAc ligands, enabling highly specific uptake by hepatocytes via ASGPR receptors.",
+  "metaphor": "A 'postal zip code' that directs siRNA precisely to the liver.",
+  "category": "Delivery Technologies",
+  "key_features": ["Liver targeting", "Chemical conjugation", "Clinical use"]
+},
+{
+  "id": "RNAi_drug",
+  "term": "RNAi Drug",
+  "full_name": "RNA Interference Therapeutic",
+  "definition": "A clinical-grade siRNA or shRNA construct designed to silence disease-causing genes.",
+  "category": "RNAi Therapeutics",
+  "key_features": ["Clinical development", "Gene-specific", "Systemic or local delivery"]
+},
+{
+  "id": "RISC_loading",
+  "term": "RISC loading",
+  "full_name": "RISC Loading Process",
+  "definition": "The selective incorporation of the antisense strand of siRNA into the Argonaute protein during RISC assembly.",
+  "metaphor": "Choosing the correct 'key' to insert into the molecular lock.",
+  "category": "RNAi Processes",
+  "key_features": ["Guide strand selection", "Passenger strand discarded", "Essential for silencing"]
+},
+{
+  "id": "mRNA_cleavage",
+  "term": "mRNA cleavage",
+  "full_name": "Ago2-mediated mRNA Cleavage",
+  "definition": "The endonucleolytic cutting of target mRNA at the site complementary to the siRNA antisense strand.",
+  "metaphor": "A 'precise molecular snip' at the matching position.",
+  "category": "RNAi Processes",
+  "key_features": ["Catalyzed by Ago2", "Sequence-specific", "Results in knockdown"]
+},
+{
+  "id": "strand_bias",
+  "term": "Strand Bias",
+  "full_name": "Thermodynamic Asymmetry in Strand Selection",
+  "definition": "The tendency for RISC to load the strand whose 5' end is less stable, determining which strand becomes the guide.",
+  "metaphor": "RISC prefers the 'loosely held end' of a ribbon when pulling it.",
+  "category": "RNAi Processes",
+  "key_features": ["Determines guide strand", "Key for design", "Thermodynamics"]
+},
+{
+  "id": "negative_control_siRNA",
+  "term": "Negative Control siRNA",
+  "full_name": "Non-targeting siRNA Control",
+  "definition": "An siRNA sequence designed not to target any gene, used to measure background effects of transfection.",
+  "metaphor": "A 'placebo siRNA' showing what happens when nothing specific is silenced.",
+  "category": "Experimental Controls",
+  "key_features": ["No target gene", "Controls for noise", "Benchmark for true effects"]
+},
+{
+  "id": "transfection_efficiency",
+  "term": "Transfection Efficiency",
+  "full_name": "siRNA Delivery Success Rate",
+  "definition": "The percentage of cells successfully receiving siRNA molecules during transfection.",
+  "metaphor": "How many 'letters' were actually delivered to the correct mailbox.",
+  "category": "Experimental Steps",
+  "key_features": ["Varies by cell type", "Impacts knockdown", "Critical QC step"]
+},
+{
+  "id": "knockdown_validation",
+  "term": "Knockdown Validation",
+  "full_name": "Measuring Gene Silencing",
+  "definition": "Confirming siRNA effect using qPCR, Western blot, or phenotype readouts.",
+  "metaphor": "Checking whether the 'volume knob' on a gene has indeed been turned down.",
+  "category": "Experimental Analysis",
+  "key_features": ["qPCR", "Protein-level validation", "Phenotype correlation"]
+}
+
+]

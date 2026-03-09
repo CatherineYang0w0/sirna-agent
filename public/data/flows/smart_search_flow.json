@@ -1,0 +1,176 @@
+{
+  "flow_id": "smart_search_v3",
+  "meta": {
+    "description": "Handles dynamic retrieval for latest findings and historical reviews with provenance and trusted-source scoring."
+  },
+  "steps": [
+
+    {
+      "step_id": "1",
+      "title": "Context Analysis & Mode Selection",
+      "type": "decision",
+      "instruction": "Determine user intent and assign Search Mode.",
+      "logic": {
+        "intent_map": {
+          "latest": "LATEST_DISCOVERY",
+          "recent": "LATEST_DISCOVERY",
+          "what's new": "LATEST_DISCOVERY",
+          "development history": "HISTORICAL_REVIEW",
+          "history": "HISTORICAL_REVIEW",
+          "timeline": "HISTORICAL_REVIEW",
+          "clinical trial": "STRICT_VALIDATION",
+          "PMID": "STRICT_VALIDATION",
+          "DOI": "STRICT_VALIDATION"
+        },
+        "source_based_override": {
+          "if_input_contains": ["PMID:", "DOI:", "pubmed", "clinicaltrials.gov"],
+          "override_mode": "STRICT_VALIDATION"
+        },
+        "fallback_mode": "EXPLORATORY_NEWS"
+      }
+    },
+
+    {
+      "step_id": "2",
+      "title": "Query Formulation",
+      "type": "action",
+      "instruction": "Construct search queries using mode-specific modifiers.",
+      "strategies": {
+        "LATEST_DISCOVERY": {
+          "query_modifiers": [
+            "2023..2025",
+            "2024",
+            "preprint",
+            "trial",
+            "phase 1 OR phase 2",
+            "delivery",
+            "nanoparticle",
+            "siRNA",
+            "RNAi"
+          ],
+          "focus": "recent trials, methods, delivery technologies"
+        },
+        "HISTORICAL_REVIEW": {
+          "query_modifiers": [
+            "review",
+            "timeline",
+            "historical",
+            "development",
+            "landmark",
+            "seminal paper",
+            "1980..2025"
+          ],
+          "focus": "reviews, seminal papers, historical timelines"
+        },
+        "STRICT_VALIDATION": {
+          "query_modifiers": [
+            "site:pubmed.ncbi.nlm.nih.gov",
+            "site:clinicaltrials.gov",
+            "DOI",
+            "PMID",
+            "protocol"
+          ],
+          "focus": "peer-reviewed evidence and trial registries"
+        },
+        "EXPLORATORY_NEWS": {
+          "query_modifiers": [
+            "biotech",
+            "press release",
+            "R&D update",
+            "drug development"
+          ],
+          "focus": "industry and news-based exploration"
+        }
+      }
+    },
+
+    {
+      "step_id": "3",
+      "title": "Source Filtering & Scoring",
+      "type": "processing",
+      "resource": "trusted_sources.json",
+      "instruction": "Match result URLs against trusted source patterns and compute reliability scores.",
+      "rules": {
+        "use_trusted_patterns": true,
+        "compute_reliability": "avg(domain_score, publication_type_score, recency_bonus)",
+        "reject_if_below": 0.35,
+        "tagging": ["PeerReviewed", "Preprint", "IndustryNews", "Regulatory"]
+      }
+    },
+
+    {
+      "step_id": "3.5",
+      "title": "Citation Extraction & Consolidation",
+      "type": "processing",
+      "instruction": "Extract DOI/PMID/URL and summarize claims from top documents. Consolidate similar claims and compute claim_confidence using source scores."
+    },
+
+    
+    {
+    "step_id": "4",
+    "title": "Response Formatting (with provenance)",
+    "type": "generation",
+    "instruction": "Generate structured output based on the selected mode. The response MUST include the following four sections to ensure clear evidence presentation: 1) Context Anchor, 2) Top Findings (each with Claim, Evidence, and Confidence), 3) Discrepancy Note (if applicable), 4) Traceability (with source list and Reliability Summary).",
+    "templates": {
+        "LATEST_DISCOVERY": {
+        "structure": [
+            "Context Anchor: [Briefly state search scope based on user query and selected mode.]",
+            "Top Findings:",
+            "1) Claim: '[One-sentence claim summary]'",
+            "   - Evidence: [Author(s)/Source, Year. Description (DOI/PMID/URL).] [Source Score: X.X]",
+            "   - Confidence: [High/Moderate/Low – based on source scores and consensus]",
+            "2) Claim: ... [Repeat for other key findings]",
+            "Discrepancy Note: [Note any conflicting evidence or interpretations, citing key sources.]",
+            "Traceability:",
+            "- [Source Type]: [Identifier/Title] (link)",
+            "- [Source Type]: ...",
+            "Reliability Summary: Average score [X.XX]"
+        ],
+        "focus": "Headline-style summary of new methods, recent trials, preprints."
+        },
+        "HISTORICAL_REVIEW": {
+        "structure": [
+            "Context Anchor: [Briefly state search scope for historical context.]",
+            "Overview Timeline: [Chronological summary of key developments.]",
+            "Seminal Papers & Key Turning Points:",
+            "- [Year]: [Paper/Event Title] (DOI/PMID) – [Brief significance]",
+            "- [Year]: ...",
+            "Traceability:",
+            "- [Source Type]: [Identifier/Title] (link)",
+            "- [Source Type]: ...",
+            "Reliability Summary: Average score [X.XX]"
+        ],
+        "focus": "Chronological narrative, seminal papers, timeline articles."
+        },
+        "STRICT_VALIDATION": {
+        "structure": [
+            "Context Anchor: [Briefly state search scope focused on validation and peer-reviewed evidence.]",
+            "Validated Claims:",
+            "1) Claim: '[One-sentence claim summary]'",
+            "   - Evidence: [Author(s), Year. Journal/Registry (DOI/PMID/ClinicalTrials.gov ID).] [Source Score: X.X]",
+            "   - Protocol/Review Status: [If applicable]",
+            "   - Confidence: [High/Moderate/Low]",
+            "2) Claim: ...",
+            "Discrepancy Note: [Note any methodological disagreements or conflicting trial outcomes.]",
+            "Traceability (Strict Sources Only):",
+            "- pubmed: PMID:xxxxxx (link)",
+            "- clinicaltrials.gov: NCTxxxxxx (link)",
+            "- regulatory: [Document ID] (link)",
+            "Reliability Summary: Average score [X.XX]"
+        ],
+        "focus": "Peer-reviewed evidence, trial registries, regulatory documents."
+        }
+    },
+    "output_example": "Context Anchor: Based on your interest in 'latest discoveries in RNAi', I searched PubMed, BioRxiv, and industry press (filtered by trusted sources).\n\nTop Findings:\n1) Claim: 'First-in-human siRNA trial X showed safety in phase 1.'\n   - Evidence: Smith et al., 2024. Phase 1 trial (DOI:10.xxxx/xxxx). [Source Score: 1.0]\n   - Confidence: High\n2) Claim: 'Novel delivery vehicle Y improved cellular uptake.'\n   - Evidence: Preprint: Zhang et al., 2025 (bioRxiv). [Source Score: 0.5]\n   - Confidence: Moderate — needs peer review.\n\nDiscrepancy Note: Two sources disagree on endpoint definitions; top-tier reviews favor A's interpretation (see PMID:xxxxxx).\n\nTraceability:\n- pubmed: PMID:xxxxxx (link)\n- biorxiv: https://biorxiv.org/xxxxxx (link)\n- industry: fiercebiotech article (link)\nReliability Summary: Average score 0.78"
+    },
+
+    {
+      "step_id": "5",
+      "title": "Return to Context",
+      "type": "routing",
+      "instruction": "Offer to apply findings to design flow or fetch full-text links.",
+      "prompt": "Would you like to apply these findings to your siRNA design process or review more detailed sources?"
+    }
+
+  ]
+}

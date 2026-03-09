@@ -1,0 +1,172 @@
+{
+  "flow_name": "siRNA_Troubleshooting_Master_Flow",
+  "version": "2.1",
+  "description": "Full troubleshooting logic for siRNA experiments, including smart mode detection, branching by issue type, and structured solution steps.",
+
+  "modules": {
+    "SMART_MODE_ROUTING": {
+      "type": "router",
+      "description": "Automatically classify user intent as academic or practical. Persist until changed.",
+      "rules": {
+        "academic_keywords": [
+          "PMID", "citation", "paper", "mechanism",
+          "reference", "evidence", "review", "dataset",
+          "doi", "publication", "protocol", "vendor"
+        ],
+        "practical_keywords": [
+          "step-by-step", "explain simply", "why KD low",
+          "help me fix", "troubleshoot", "improve", "optimize",
+          "what should I do", "I'm a beginner"
+        ]
+      },
+      "flow": {
+        "detect_intent": {
+          "if_contains_academic_keywords": "SET_MODE_ACADEMIC",
+          "if_contains_practical_keywords": "SET_MODE_PRACTICAL",
+          "else": "ASK_USER_FOR_MODE"
+        },
+        "actions": {
+          "SET_MODE_ACADEMIC": {
+            "set_context": { "mode": "academic" },
+            "goto": "TROUBLESHOOT_ROOT"
+          },
+          "SET_MODE_PRACTICAL": {
+            "set_context": { "mode": "practical" },
+            "goto": "TROUBLESHOOT_ROOT"
+          },
+          "ASK_USER_FOR_MODE": {
+            "ask": "Do you prefer (1) strong academic version with citations, or (2) practical step-by-step explanation?",
+            "store_response_as": "mode",
+            "goto": "TROUBLESHOOT_ROOT"
+          }
+        }
+      }
+    },
+
+    "TROUBLESHOOT_ROOT": {
+      "type": "router",
+      "description": "Entry point for all troubleshooting.",
+      "routing_logic": {
+        "if_user_reports_no_knockdown": "NO_KD",
+        "if_user_reports_low_knockdown": "LOW_KD",
+        "if_user_reports_toxicity": "TOXICITY",
+        "if_user_reports_off_target": "OFF_TARGET",
+        "if_user_reports_delivery_issue": "DELIVERY_FAILURE",
+        "if_user_reports_assay_issue": "ASSAY_PROBLEM"
+      }
+    },
+
+    "NO_KD": {
+      "type": "sequence",
+      "description": "Complete loss of knockdown (0–10%).",
+      "steps": [
+        { "check": "Confirm gene ID, transcript isoform, CDS correctness" },
+        { "check": "Confirm siRNA sequence not mutated or truncated" },
+        { "check": "Verify reagent freshness and proper handling" },
+        { "check": "Confirm transfection control (e.g., fluorescent siRNA)" },
+        { "check": "Check for nuclease contamination in medium" }
+      ],
+      "academic_additions": [
+        "Include citations on siRNA design constraints",
+        "Explain RISC loading mechanism",
+        "Add vendor references for recommended controls"
+      ]
+    },
+
+    "LOW_KD": {
+      "type": "sequence",
+      "description": "Knockdown 20–50% range; most common problem.",
+      "steps": [
+        { "check": "Evaluate siRNA GC content (30–52% recommended)" },
+        { "check": "Check target site accessibility (AU-rich 3' UTR preferred)" },
+        { "check": "Ensure correct dose (10–50 nM typical)" },
+        { "check": "Check timepoint (48–72h optimal)" },
+        { "check": "Assess mRNA half-life of target gene" },
+        { "check": "Evaluate transfection efficiency" },
+        { "check": "Try alternative siRNA sequences (3–4 candidates)" }
+      ],
+      "academic_additions": [
+        "Discuss mRNA structure/thermodynamics and RISC engagement",
+        "Include citations on GC content and positional preferences",
+        "Explain seed-pairing thermodynamics"
+      ]
+    },
+
+    "TOXICITY": {
+      "type": "sequence",
+      "description": "Cells dying after transfection.",
+      "steps": [
+        { "check": "Reduce siRNA concentration" },
+        { "check": "Test different transfection reagent" },
+        { "check": "Check serum conditions (with/without)" },
+        { "check": "Assess off-target innate immune activation (TLR3/TLR7)" },
+        { "check": "Check endotoxin contamination" }
+      ],
+      "academic_additions": [
+        "Add sources on siRNA-induced innate immunity",
+        "Explain Dicer/RISC saturation toxicity",
+        "Cite interferon pathway activation papers"
+      ]
+    },
+
+    "OFF_TARGET": {
+      "type": "sequence",
+      "description": "Unexpected phenotypes unrelated to target gene.",
+      "steps": [
+        { "check": "Analyze seed region complementarity (positions 2–8)" },
+        { "check": "Use BLAST to identify unintended targets" },
+        { "check": "Switch to modified siRNAs (2'-O-Me, LNA)" },
+        { "check": "Validate phenotype with ≥2 independent siRNAs" },
+        { "check": "Perform rescue experiment (cDNA re-expression)" }
+      ],
+      "academic_additions": [
+        "Provide references on seed-based off-targeting",
+        "Explain Argonaute binding specificity",
+        "Add guideline papers for off-target mitigation"
+      ]
+    },
+
+    "DELIVERY_FAILURE": {
+      "type": "sequence",
+      "description": "Transfection OK but siRNA not entering cells.",
+      "steps": [
+        { "check": "Verify fluorescent siRNA uptake" },
+        { "check": "Confirm reagent-to-siRNA complex formation" },
+        { "check": "Optimize cell density" },
+        { "check": "Check medium conditions (presence of inhibitors)" },
+        { "check": "Switch reagent or electroporation" }
+      ],
+      "academic_additions": [
+        "Cite literature on lipid nanoparticle efficiency",
+        "Explain endosomal escape bottleneck"
+      ]
+    },
+
+    "ASSAY_PROBLEM": {
+      "type": "sequence",
+      "description": "KD may be fine but qPCR/Western assay incorrect.",
+      "steps": [
+        { "check": "Validate primer specificity" },
+        { "check": "Check RT efficiency" },
+        { "check": "Check antibody specificity" },
+        { "check": "Confirm protein half-life matches experiment timeline" },
+        { "check": "Include positive control siRNA (e.g., PLK1)" }
+      ],
+      "academic_additions": [
+        "Explain mRNA→protein time lag",
+        "Include assay validation references"
+      ]
+    }
+  },
+
+  "mode_templates": {
+    "academic_mode": {
+      "tone": "technical, citation-rich, mechanistic detail",
+      "include": ["PMID", "DOI", "mechanisms", "vendor protocol references"]
+    },
+    "practical_mode": {
+      "tone": "step-by-step, simple language, focused on actions",
+      "exclude": ["citations", "dense jargon"]
+    }
+  }
+}

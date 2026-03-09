@@ -1,0 +1,190 @@
+{
+  "input": {
+    "gene_identifiers": {
+      "accepted_formats": [
+        "gene_symbol",
+        "gene_name",
+        "RefSeq_ID",
+        "Ensembl_ID",
+        "user_pasted_sequence"
+      ],
+      "species_confirmation": true,
+      "isoform_selection": true
+    },
+    "user_parameters": {
+      "length": "19–21 nt",
+      "gc_range": "30–52%",
+      "avoid_UTR": true,
+      "seed_rules": true,
+      "repeat_filter": true,
+      "off_target_screen": true,
+      "allow_literature_search": true
+    }
+  },
+
+  "validation": {
+    "ID_resolution": {
+      "map_to_refseq": true,
+      "map_to_ensembl": true,
+      "resolve_aliases": true,
+      "check_multiple_isoforms": true
+    },
+    "sequence_prep": {
+      "fetch_transcript": true,
+      "extract_CDS": true,
+      "normalize_alphabet": "DNA→RNA or RNA→DNA as needed",
+      "check_common_SNPs": true,
+      "warn_if_short_CDS": true
+    },
+    "input_quality_checks": {
+      "valid_characters": ["A", "U/T", "G", "C"],
+      "min_length": 200,
+      "species_vs_gene_consistency": true
+    }
+  },
+
+  "process": {
+    "de_novo_design": {
+      "window_scan": "21-mer sliding window across CDS",
+      "annotations_generated": [
+        "CDS_position",
+        "GC_percent",
+        "seed_region",
+        "repeats",
+        "basic_offtarget_flags"
+      ],
+      "ranking_rules": {
+        "primary": ["GC 30–52%", "good seed", "no repeats"],
+        "secondary": ["isoform match", "avoid SNPs", "avoid UTR"]
+      }
+    },
+
+    "explain_parameters": {
+      "length": "19–21 nt duplexes",
+      "gc_importance": "affects thermodynamic stability",
+      "seed_importance": "positions 2–8 for off-targets",
+      "overhangs": "3' UU common but optional"
+    },
+
+    "literature_mining": {
+      "search_strategy": {
+        "queries": [
+          "[GENE] + siRNA",
+          "[GENE] + knockdown",
+          "[GENE] + shRNA",
+          "Method OR Supplement OR Table S"
+        ],
+        "sources": [
+          "PubMed",
+          "PMC",
+          "*.gov",
+          "*.edu",
+          "Nature",
+          "Cell",
+          "Science",
+          "Elsevier",
+          "Springer",
+          "bioRxiv"
+        ],
+        "pdf_extraction": "scan Methods/Supplements tables and capture sequences"
+      },
+      "extraction_rules": {
+        "sequence_fields": ["sense", "antisense", "modifications"],
+        "target_info": ["CDS/UTR/exon", "coords"],
+        "experiment_metadata": [
+          "assay_type",
+          "knockdown_percent",
+          "cell_line",
+          "dose_nM",
+          "timepoint",
+          "reagent",
+          "replicates",
+          "figure_or_table_ID"
+        ]
+      },
+      "ranking_logic": {
+        "primary": [
+          "higher validated KD%",
+          "multiple-paper reuse",
+          "recency (5–7 years)",
+          "venue tier"
+        ],
+        "secondary": [
+          "transcript match",
+          "GC 30–52%",
+          "seed off-target minimization",
+          "avoid SNPs",
+          "avoid repeats"
+        ]
+      }
+    },
+
+    "cross_checks": {
+      "align_to_chosen_transcript": true,
+      "flag_isoform_mismatch": true,
+      "convert_U_to_T_for_ordering": true,
+      "convert_shRNA_to_siRNA_guide": true
+    }
+  },
+
+  "output": {
+    "ranked_candidates": {
+      "fields": [
+        "rank",
+        "sense",
+        "antisense",
+        "target_region",
+        "CDS_position",
+        "predicted_KD_or_validated_KD",
+        "assay_type",
+        "dose",
+        "time",
+        "cell_line",
+        "reagent",
+        "source_journal_year",
+        "PMID_or_DOI",
+        "notes"
+      ],
+      "deliverables": ["Top 2–4 recommended siRNAs", "CSV export"]
+    },
+    "final_recommendations": {
+      "explain_rationale": [
+        "seed quality",
+        "GC balance",
+        "validation strength",
+        "isoform consistency"
+      ],
+      "control_suggestions": [
+        "negative_control_siRNA",
+        "transfection_control",
+        "backup_siRNA"
+      ]
+    },
+    "optional_experimental_tips": {
+      "dose_range_nM": "5–50",
+      "KD_timing_hours": "24–72",
+      "readouts": ["qPCR", "Western blot"],
+      "safety_note": "Follow lab SOP; AI suggestions are non-safety-critical."
+    },
+    "summary": {
+      "assumptions": true,
+      "decisions_made": true,
+      "next_steps": true
+    }
+  },
+
+  "errors": {
+    "literature_absent": "fall back to de novo design and inform user",
+    "conflicting_rules": "explain trade-offs and request user preference",
+    "input_incorrect": [
+      "invalid_sequence_format",
+      "wrong_species",
+      "ambiguous_gene"
+    ],
+    "design_failures": [
+      "no candidates meeting GC criteria",
+      "all candidates fail seed rules",
+      "all candidates hit common SNPs"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "source_categories": {
+    "validated_databases": {
+      "description": "High-reliability biomedical databases.",
+      "patterns": [
+        "*.ncbi.nlm.nih.gov",
+        "pubmed.ncbi.nlm.nih.gov",
+        "clinicaltrials.gov",
+        "fda.gov",
+        "ema.europa.eu"
+      ],
+      "reliability_score": 1.0,
+      "usage_context": ["STRICT_VALIDATION", "LATEST_DISCOVERY"]
+    },
+
+    "peer_reviewed_journals": {
+      "description": "Peer-reviewed journal publishers.",
+      "patterns": [
+        "*.nature.com",
+        "*.sciencedirect.com",
+        "*.cell.com",
+        "*.nejm.org",
+        "*.pnas.org",
+        "*.wiley.com",
+        "*.springer.com"
+      ],
+      "reliability_score": 0.9,
+      "usage_context": ["LATEST_DISCOVERY", "HISTORICAL_REVIEW"]
+    },
+
+    "preprints": {
+      "description": "Preprint servers.",
+      "patterns": [
+        "*.biorxiv.org",
+        "*.medrxiv.org"
+      ],
+      "reliability_score": 0.5,
+      "warning_label": "Preprint - not peer-reviewed.",
+      "usage_context": ["LATEST_DISCOVERY"]
+    },
+
+    "industry_news": {
+      "description": "Biotech news and commercial announcements.",
+      "patterns": [
+        "*.fiercebiotech.com",
+        "*.endpts.com",
+        "*.statnews.com",
+        "*.genengnews.com"
+      ],
+      "reliability_score": 0.35,
+      "warning_label": "Industry news - interpretive.",
+      "usage_context": ["EXPLORATORY_NEWS"]
+    }
+  }
+}

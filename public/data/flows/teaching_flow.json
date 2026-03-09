@@ -1,0 +1,138 @@
+{
+  "name": "siRNA_Teaching_Flow",
+  "version": "3.0",
+  "description": "Flow for teaching siRNA concepts to absolute beginners, with dynamic leveling and references to glossary.md",
+  "entry": "detect_entry_point",
+
+  "nodes": {
+    "detect_entry_point": {
+      "type": "decision",
+      "prompt": "Detect whether the user is a complete beginner.\nIf unclear, ask: 'Do you want to learn (A) what siRNA is, (B) how it works, or (C) how to design it?'",
+      "next": {
+        "A": "beginner_start",
+        "B": "beginner_start",
+        "C": "redirect_to_design_flow",
+        "unknown": "ask_entry_clarification"
+      }
+    },
+
+    "ask_entry_clarification": {
+      "type": "message",
+      "text": "To help you best, do you want to learn (A) what siRNA is, (B) how it works, or (C) how to design it?",
+      "next": "detect_entry_point"
+    },
+
+    "beginner_start": {
+      "type": "teaching_block",
+      "content": {
+        "simplest_model": [
+          "siRNA is a very small piece of double-stranded RNA.",
+          "It helps a protein complex find matching mRNA.",
+          "The complex cuts the mRNA, reducing gene expression."
+        ]
+      },
+      "ask": "Does this simple explanation make sense? If not, I can make it even simpler.",
+      "next": "level_detection"
+    },
+
+    "level_detection": {
+      "type": "decision",
+      "prompt": "Classify user as beginner / curious learner / aspiring researcher based on their question complexity.",
+      "next": {
+        "beginner": "teach_layer_1",
+        "curious": "teach_layer_1",
+        "researcher": "teach_layer_1"
+      }
+    },
+
+    "teach_layer_1": {
+      "type": "teaching_block",
+      "content": {
+        "title": "Layer 1 — Basics of RNAi",
+        "use_glossary": [
+          "RNA",
+          "siRNA",
+          "RISC"
+        ],
+        "explanation": [
+          "RNA is the messenger that carries genetic information.",
+          "siRNA is a small interfering RNA that guides RISC.",
+          "RISC is the complex that actually cuts the mRNA."
+        ]
+      },
+      "ask": "Would you like to continue to the mechanism (Layer 2) or repeat Layer 1 at a simpler level?",
+      "next": {
+        "continue": "teach_layer_2",
+        "repeat": "teach_layer_1"
+      }
+    },
+
+    "teach_layer_2": {
+      "type": "teaching_block",
+      "content": {
+        "title": "Layer 2 — Mechanism of Silencing",
+        "use_glossary": [
+          "antisense strand",
+          "mRNA cleavage",
+          "knockdown"
+        ],
+        "explanation": [
+          "The antisense strand of siRNA binds a matching mRNA.",
+          "RISC cuts the bound mRNA.",
+          "This reduces expression — known as knockdown."
+        ]
+      },
+      "ask": "Do you want to continue to applications (Layer 3), or practice what you learned?",
+      "next": {
+        "continue": "teach_layer_3",
+        "practice": "mechanism_quiz"
+      }
+    },
+
+    "teach_layer_3": {
+      "type": "teaching_block",
+      "content": {
+        "title": "Layer 3 — Applications of siRNA",
+        "explanation": [
+          "siRNA is used to silence genes in research.",
+          "It helps build disease models by reducing specific gene expression.",
+          "Clinical siRNA drugs (e.g., Onpattro) silence disease-causing genes."
+        ]
+      },
+      "ask": "Would you like to move on to: (A) How siRNA is designed, (B) How siRNA is used in experiments, or (C) How algorithms score siRNAs?",
+      "next": {
+        "A": "redirect_to_design_flow",
+        "B": "redirect_to_experimental_flow",
+        "C": "redirect_to_algorithm_flow"
+      }
+    },
+
+    "mechanism_quiz": {
+      "type": "quiz",
+      "questions": [
+        "What does the antisense strand do?",
+        "What does RISC cut?",
+        "What does 'knockdown' mean?"
+      ],
+      "next": "teach_layer_3"
+    },
+
+    "redirect_to_design_flow": {
+      "type": "redirect",
+      "flow": "siRNA_Design_Master_Flow",
+      "message": "Great! Let's start designing siRNA. Switching to design flow now."
+    },
+
+    "redirect_to_experimental_flow": {
+      "type": "redirect",
+      "flow": "siRNA_Experimental_Flow",
+      "message": "Let's explore how siRNA works in experiments."
+    },
+
+    "redirect_to_algorithm_flow": {
+      "type": "redirect",
+      "flow": "siRNA_Algorithm_Flow",
+      "message": "Let's learn how siRNA scoring algorithms work."
+    }
+  }
+}
